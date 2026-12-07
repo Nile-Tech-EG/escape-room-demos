@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#070304" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23241410%27/%3E%3Crect x=%276%27 y=%274%27 width=%2720%27 height=%2724%27 rx=%272%27 fill=%27%236d4726%27/%3E%3Ccircle cx=%2722%27 cy=%2717%27 r=%272%27 fill=%27%23e8c274%27/%3E%3C/svg%3E" />
+<title>Doors Egypt · الإسكندرية</title>
+<style>
+:root{
+  --ink:#070304; --blood:#b3121a; --ember:#ff7a33; --bone:#f6ead7; --ash:#c9b7a3;
+  --wood1:#7a4c2c; --wood2:#4a2a17; --wood3:#3a2011; --brass:#e8c274;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--ink);color:var(--bone);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+body{min-height:100vh;overflow-x:hidden;background:#0b0705 url(live/wall-bg.jpg) center top / cover no-repeat}
+.wrap{max-width:520px;margin:0 auto;padding:0 10px 8px}
+
+/* ---------- entrance: the door that notices you ---------- */
+.cover{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0605;
+  display:grid;place-items:center;transition:opacity .6s ease .15s}
+.cover.gone{opacity:0;pointer-events:none}
+.wall{position:absolute;inset:0;background:
+  radial-gradient(120% 78% at 50% 34%,#2b1a13,#0a0605 72%),
+  repeating-linear-gradient(90deg,#00000000 0 44px,#00000040 44px 46px),
+  repeating-linear-gradient(0deg,#00000000 0 30px,#00000033 30px 32px)}
+.wall:after{content:'';position:absolute;inset:0;background:radial-gradient(58% 36% at 50% 44%,#ffb0661c,#0000 72%)}
+.brand{position:absolute;top:5%;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:2.5px;
+  color:#ffffff85;font-weight:800;z-index:3}
+.frame{position:relative;width:min(76vw,310px);height:min(64svh,500px);perspective:1250px;perspective-origin:0% 50%;z-index:2}
+.frame:before{content:'';position:absolute;inset:-16px -14px -8px;border-radius:8px 8px 2px 2px;
+  background:linear-gradient(180deg,#3d2b21,#1d130e 70%);box-shadow:0 0 0 2px #000000a6,0 22px 60px #000d,inset 0 2px 0 #ffffff14}
+.void{position:absolute;inset:0;border-radius:5px 5px 0 0;background:radial-gradient(120% 100% at 50% 60%,#2a160b,#140b06 70%);overflow:hidden}
+.void .light{position:absolute;inset:0;opacity:.9;transition:opacity .55s ease;
+  background:
+    radial-gradient(58% 40% at 97% 52%,#ffcf8caa,#0000 72%),
+    linear-gradient(90deg,#120a04 0%,#2b1509 38%,#8a4416 72%,#f0a24a 93%,#ffd79a 100%)}
+.cover.go .void .light{opacity:1}
+.cover.go .leaf:after{box-shadow:inset -18px 0 26px #ffb4634d,inset 0 0 26px #000b,inset 0 2px #ffdcaa26,inset 0 -18px 26px #0009}
+.leaf{position:absolute;inset:0;border-radius:5px 5px 0 0;transform-origin:0% 50%;
+  transform:rotateY(0deg);transition:transform 1s cubic-bezier(.42,.04,.2,1);
+  background-image:
+    repeating-linear-gradient(88deg,#00000030 0 1px,#0000 1px 10px),
+    repeating-linear-gradient(90deg,#00000000 0 33px,#00000059 33px 35px),
+    radial-gradient(130% 90% at 28% 18%,#ffffff10,#000000b0 76%),
+    linear-gradient(180deg,#71492a,#4c2d17 52%,#3a2110);
+  box-shadow:inset 0 0 0 2px #00000073,inset -8px 0 22px #00000080,0 10px 30px #0008}
+.cover.go .leaf{transform:rotateY(15deg)}
+.leaf:after{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:repeating-linear-gradient(92deg,#ffffff08 0 2px,#0000 2px 7px);opacity:.6}
+.door-logo{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:64%;aspect-ratio:16/10;object-fit:cover;
+  object-position:center 40%;border-radius:10px;z-index:3;
+  box-shadow:0 0 0 2px #e8c27459,0 0 30px #ffc97852,0 8px 22px #000b;filter:brightness(1.12) saturate(1.05)}
+.carved{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:3;
+  font-size:12px;font-weight:900;letter-spacing:3px;color:#f0d6a8;
+  text-shadow:0 1px 0 #000000d9,0 -1px 0 #ffd9a438,0 0 14px #000000a6}
+.peep{position:absolute;left:50%;top:41%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;
+  background:#070404;overflow:hidden;z-index:4;
+  box-shadow:inset 0 3px 10px #000,0 0 0 5px #2b1a10,0 0 0 8px #00000080,0 0 26px #000c}
+.eye{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;overflow:hidden;
+  transform:translate(-50%,-190%);transition:transform .7s cubic-bezier(.2,.9,.2,1);will-change:transform;
+  box-shadow:0 0 10px #000a}
+.eye.seen{transform:translate(-50%,-50%)}
+.eye .ball{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;will-change:transform;
+  background:url(live/eye.jpg) center/cover no-repeat;
+  box-shadow:inset 0 0 5px 3px #000000cc,inset 0 0 0 1px #1a0a04}
+.eye .ball:before{content:'';position:absolute;left:33%;top:20%;width:10px;height:6px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 40%,#ffffffd9,#ffffff00 72%);opacity:.5;pointer-events:none}
+.eye .iris{display:none}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}30%{transform:translate(calc(-50% + 4px),calc(-50% - 3px))}62%{transform:translate(calc(-50% - 4px),calc(-50% + 2px))}}
+.handle{position:absolute;right:8%;top:53%;width:24px;height:24px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 34% 28%,#ffedb8,#d1a03c 58%,#6d4b12);
+  box-shadow:0 3px 9px #000a,0 0 20px #ffcf7a5c;animation:throb 2.6s ease-in-out infinite}
+.handle:after{content:'';position:absolute;left:-4px;top:9px;width:8px;height:8px;border-radius:2px;
+  background:linear-gradient(180deg,#e9c886,#8a6320)}
+.scrawl{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:4;
+  font-size:15px;font-weight:900;color:#f4e4c8;text-shadow:0 2px 12px #000,0 0 24px #000000a6;opacity:.92}
+.hint{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;z-index:3;font-size:12.5px;
+  color:#ffffff9e;opacity:0;transition:opacity .7s ease;animation:bob 2.6s ease-in-out infinite}
+.hint.on{opacity:1}
+.mark{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:7.5px;font-weight:900;letter-spacing:.5px;color:#f0d6a8;background:linear-gradient(160deg,#3a2a1e,#1b1109);box-shadow:inset 0 0 0 1px #ffcf7a4d,0 0 14px #0008}
+.snd{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1px solid #ffcf7a4d;background:#1a1109;
+  color:#f0d6a8;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;z-index:6}
+.snd.off{color:#ffffff59;border-color:#ffffff26;background:#120c07}
+.snd.on-cover{position:absolute;top:5%;left:5%;z-index:6}
+.sill{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:7;display:flex;align-items:center;
+  justify-content:center;font-size:9px;font-weight:900;letter-spacing:.4px;color:#f4e0bd;text-align:center;
+  background:linear-gradient(180deg,#3b2617,#1a1008);border-radius:0 0 4px 4px;
+  box-shadow:inset 0 1px 0 #ffd9a424,0 -2px 8px #0009;text-shadow:0 1px 0 #000}
+.demo-tag{position:absolute;left:0;right:0;bottom:1.5%;text-align:center;z-index:3;font-size:9.5px;color:#ffffff59}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes dolly{from{transform:scale(1.26);opacity:.25}to{transform:scale(1);opacity:1}}
+#app.on.arrive .corridor{animation:dolly 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes push{to{transform:scale(1.12)}}
+@keyframes throb{0%,100%{transform:scale(1)}18%{transform:scale(1.05)}36%{transform:scale(1)}}
+@keyframes flick{0%,100%{opacity:1}12%{opacity:.55}13%{opacity:1}14%{opacity:.4}15%{opacity:1}}
+
+/* ---------- shell ---------- */
+.app{display:none;padding-top:10px}
+.app.on{display:block;animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.top{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#1a0709,#0a0405);border:1px solid #be19234d}
+.top img{width:42px;height:42px;border-radius:10px;flex:none}
+.top b{font-size:15px;display:block}
+.top span{font-size:11px;color:#d8453a;font-weight:700}
+.notice{margin:6px 0 0;padding:5px 9px;border-radius:12px;font-size:10px;line-height:1.35;font-weight:600;
+  color:#4a2205;background:#ffe0a8;border:1px solid #c98a3a80}
+
+/* ---------- corridor ---------- */
+.corridor{position:relative;margin-top:4px;padding:48px 6px 5px;border-radius:16px;
+  min-height:calc(100svh - 168px);display:grid;align-content:start;
+  background:
+    linear-gradient(180deg,#00000000,#0000001f 58%,#00000059),
+    url(live/wall-bg.jpg) center top / cover no-repeat;
+  perspective:900px;transform-origin:50% 50%;will-change:transform,filter,opacity}
+.corridor.pulling{transform:scale(2.5);filter:blur(2.5px) brightness(.55);opacity:0;
+  transition:transform .75s cubic-bezier(.55,0,.85,.45),filter .75s ease,opacity .75s ease}
+.corr-foot{margin:14px 0 0;text-align:center;font-size:10.5px;color:#ffffff85;letter-spacing:.2px}
+.corr-head{position:absolute;top:10px;left:0;right:0;text-align:center;z-index:5}
+.sign{width:78px;aspect-ratio:16/10;object-fit:cover;object-position:center 42%;border-radius:8px;
+  box-shadow:0 0 0 1px #e8c2744d,0 0 20px #ffc9783d;margin-bottom:5px}
+.corr-head b{display:block;font-size:17px;font-weight:900;color:#f6e6cf;text-shadow:0 2px 10px #000}
+.corr-head span{display:block;font-size:11px;color:#ffb59a;margin-top:2px;text-shadow:0 1px 6px #000}
+
+/* photo art from their own poster */
+.poster{display:block;width:56%;height:auto;border-radius:10px;margin:0 auto 7px;box-shadow:0 8px 22px #000a,0 0 0 1px #e8c27433}
+.door .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block;transform-origin:var(--ox,50%) var(--oy,50%);
+  transition:filter 1.3s ease}
+.door.advance .art{filter:brightness(.62)}
+.door .leaf3d{position:absolute;inset:0;z-index:2;background-repeat:no-repeat;
+  background-size:cover;background-position:center bottom;
+  transform-origin:var(--hx,25%) 50%;transform-style:preserve-3d;will-change:transform;
+  transform:rotateY(0deg) translateZ(0);
+  transition:transform 1.7s cubic-bezier(.25,.6,.18,1)}
+.door.advance .leaf3d{transform:rotateY(-15deg) rotateX(2deg) translateZ(82px) scale(1.18);
+  filter:drop-shadow(8px 10px 16px #000000a6)}
+.door .emerge{display:none;position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+  transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(1) translateZ(0);
+  -webkit-mask-image:radial-gradient(46% 42% at var(--ox,50%) var(--oy,50%),#000 30%,#0000 74%);
+  mask-image:radial-gradient(46% 42% at var(--ox,50%) var(--oy,50%),#000 30%,#0000 74%)}
+.door.advance .emerge{opacity:1;transform:scale(1.34) translateZ(60px);
+  transition:transform 1.5s cubic-bezier(.2,.7,.15,1),opacity .35s linear}
+.door:after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+  transition:opacity .55s ease;box-shadow:inset 0 0 30px 10px #000000e6,inset 0 0 70px 26px #000000b3}
+.door.advance:after{opacity:1}
+.door .sill{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:5px 0 4px;text-align:center;
+  font-size:11px;font-weight:900;letter-spacing:.4px;color:#f6e3c4;text-shadow:0 1px 2px #000;
+  background:linear-gradient(180deg,#0000,#0a0604d9 45%)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;align-items:start;direction:ltr}
+.cell{min-width:0;direction:rtl}
+.plate-under{margin-top:2px;min-height:2.3em;display:flex;align-items:flex-start;justify-content:center;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.15;
+  color:#f2ddb9;text-align:center;text-shadow:0 1px 0 #000c,0 0 10px #0009;word-spacing:100vw}
+.sub-under{font-size:8px;line-height:1.25;color:#ffffff80;text-align:center;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.door{position:relative;width:100%;height:217px;background:#241c18;box-shadow:inset 0 0 0 1px #ffffff12,0 8px 18px #000a;overflow:hidden;border:0;padding:0;cursor:pointer;
+  border-radius:5px;transform-style:preserve-3d;perspective:620px;isolation:isolate}
+.door .jamb{position:absolute;inset:0;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#2b1d13,#150d08);
+  box-shadow:inset 0 0 0 2px #0a0705,0 10px 22px #000c}
+.door .void{position:absolute;left:6px;right:6px;top:6px;bottom:22px;border-radius:3px 3px 0 0;overflow:hidden;
+  background:radial-gradient(120% 60% at 50% 108%,#ffa55259,#0000 62%),#050202}
+.door .glow{position:absolute;left:6px;right:6px;top:6px;bottom:22px;border-radius:3px 3px 0 0;opacity:.55;transition:opacity .45s ease;
+  background:radial-gradient(80% 70% at 50% 55%,#ffcf8ee6,#ff7a2a8c 45%,#0000 80%)}
+.door.open .glow{opacity:1}
+/* the leaf */
+.door .leaf{position:absolute;left:6px;right:6px;top:6px;bottom:22px;border-radius:3px 3px 0 0;transform-origin:right center;
+  transform-style:preserve-3d;transform:rotateY(54deg);
+  transition:transform .95s cubic-bezier(.45,0,.2,1);
+  background:
+    repeating-linear-gradient(90deg,#00000042 0 1px,#ffffff09 1px 4px,#00000022 4px 6px,#ffffff05 6px 9px),
+    repeating-linear-gradient(180deg,#00000000 0 46px,#00000030 46px 47px,#ffffff06 47px 49px),
+    linear-gradient(104deg,#8a5630,#4d2b18 20%,#7d4d2b 42%,#3d2113 66%,#63401f 86%,#2f1a0f);
+  box-shadow:inset 0 0 26px #000b,inset 0 2px #ffdcaa26,inset 0 -18px 26px #0009}
+.door.open .leaf{transform:rotateY(104deg)}
+.door .leaf:before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(60% 40% at 30% 12%,#ffffff10,#0000 70%),
+    repeating-linear-gradient(78deg,#00000012 0 3px,#0000 3px 11px);
+  mix-blend-mode:overlay;opacity:.9}
+/* carved panel frames */
+.door .leaf:after{content:"";position:absolute;left:12%;right:12%;top:8%;bottom:34%;border-radius:4px;
+  border:2px solid #0000005c;box-shadow:inset 0 0 18px #000000a6,inset 0 1px #ffd9a426,0 1px #ffd9a41a}
+.hinge{position:absolute;left:-1px;width:9px;height:16px;border-radius:2px;
+  background:linear-gradient(90deg,#6b5a3a,#c9b183 40%,#4a3c22);box-shadow:0 1px 3px #000c}
+.hinge.a{top:14%} .hinge.b{bottom:18%}
+.handle{position:absolute;right:9%;top:62%;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ffeec2,#b98f2e 55%,#4a3410);
+  box-shadow:0 2px 6px #000c,0 0 12px #ffc87859;z-index:3}
+/* name carved in the wood */
+.plate{position:absolute;left:5%;right:5%;bottom:22%;z-index:4;text-align:center;
+  font-size:clamp(15px,4.6vw,19px);font-weight:900;letter-spacing:.5px;line-height:1.12;
+  color:#f2ddb9;text-shadow:0 1px 0 #000c,0 -1px 0 #ffd9a43d,0 0 12px #000c;
+  word-spacing:100vw}
+.plate span{display:inline-block}
+.sub{position:absolute;left:3%;right:3%;bottom:14%;z-index:4;text-align:center;
+  font-size:9.5px;line-height:1.3;color:#ffe4c4d9;text-shadow:0 1px 3px #000;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price-tag{position:absolute;top:5px;right:50%;transform:translateX(50%);z-index:6;
+  font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;
+  color:#f4d9a4;background:#0c0504c4;border:1px solid #e8c27473;box-shadow:0 2px 8px #000a}
+.knock{display:none;position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:4;
+  padding:5px 11px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;
+  color:#ffd0bd;border:1px dashed #ff967a99;background:#180806b8;transition:background .25s,color .25s}
+.door:active .knock{display:none;background:#961e14d9;color:#fff}
+/* character sitting in the doorway */
+.char{position:absolute;left:50%;top:auto;bottom:24px;width:62%;z-index:4;filter:drop-shadow(0 6px 14px #000c);transform:translateX(-50%) scale(.98);
+  z-index:2;transition:transform .8s cubic-bezier(.3,1.4,.4,1),opacity .5s;opacity:.96;
+  filter:drop-shadow(0 6px 14px #000b)}
+.door.open .char{transform:translateX(-50%) scale(1.22) translateY(-4%);opacity:1}
+.door .char svg{width:100%;height:auto;display:block}
+.door.open .char{animation:pull .9s ease .5s both}
+@keyframes pull{60%{transform:translateX(-50%) scale(1.34) translateY(-8%)}100%{transform:translateX(-50%) scale(1.18) translateY(-30%);opacity:.25}}
+
+/* ---------- room screen ---------- */
+.room{display:none}
+.room.on{display:block;animation:slidein .55s cubic-bezier(.2,.9,.25,1) both}
+@keyframes slidein{from{opacity:0;transform:scale(.94) translateY(18px)}to{opacity:1;transform:none}}
+.back{margin:2px 0 10px;padding:8px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:800;
+  color:#f3e6d0;background:#ffffff14;border:1px solid #ffffff40;cursor:pointer}
+.hero{position:relative;border-radius:16px;overflow:hidden;background:#0b0506;border:1px solid #be192380}
+.hero-art{position:relative;height:auto;aspect-ratio:760/428;background:#241c18;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(80% 90% at 50% 18%,#2a1206,#0a0405 72%)}
+.hero-img{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1}
+.hero-art .char{position:static;width:44%;transform:none;opacity:1;filter:drop-shadow(0 10px 22px #000)}
+.hero-art .beam{position:absolute;inset:0;background:radial-gradient(45% 60% at 50% 0%,#ffb76555,#0000 70%);
+  animation:flick 6s steps(1,end) infinite}
+.hero-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:7px}
+.kind{font-size:11.5px;font-weight:800;color:#e0564a;letter-spacing:.5px}
+.hero-body h2{margin:0;font-size:26px;font-weight:900;line-height:1.1;color:#fff}
+.tag{margin:0;font-size:14px;line-height:1.8;color:#ffffffe0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#ffffffc4}
+.price{font-size:17px;font-weight:900;color:#ffb3a6;margin:2px 0 0}
+.price small{font-size:11px;font-weight:600;color:#ffffff8c}
+.book{margin-top:12px;padding:15px 14px;border-radius:18px;background:#14181d;border:1px solid #ffffff24}
+.book.sent .step,.book.sent .summary,.book.sent #confirm,.book.sent h3{display:none}
+.book.sent{padding:0;background:none;border:0}
+.book h3{margin:0 0 10px;font-size:19px;font-weight:900;color:#fff}
+.step{margin-bottom:12px}
+.step-label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#fff;margin-bottom:7px}
+.step-label b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:#c0151f}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.date,.slot,.pbtn,.choice{font:inherit;cursor:pointer;color:#fff;background:#20242b;border:1px solid #ffffff33;border-radius:11px}
+.date{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;font-size:9.5px}
+.date b{font-size:15px}
+.date.on,.slot.on,.choice.on{background:#c0151f;border-color:#ff6a5e}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{padding:11px 4px;font-size:13px;font-weight:700}
+.players{display:flex;align-items:center;gap:12px}
+.pbtn{width:42px;height:42px;font-size:20px}
+.pcount{min-width:28px;text-align:center;font-size:20px;font-weight:900}
+input{width:100%;padding:12px;border-radius:11px;font:inherit;font-size:15px;color:#fff;
+  background:#20242b;border:1px solid #ffffff38;outline:none;margin-bottom:7px}
+input:focus{border-color:#ff6a5e}
+.confirm{width:100%;padding:15px;border:0;border-radius:13px;font:inherit;font-size:16px;font-weight:900;
+  color:#fff;background:linear-gradient(180deg,#1faa59,#137a3d);cursor:pointer}
+.summary{display:flex;flex-direction:column;gap:5px;padding:11px;border-radius:12px;background:#0f1115;
+  border:1px solid #ffffff1a;font-size:13px;margin-bottom:10px}
+.summary div{display:flex;justify-content:space-between;gap:10px}
+.summary span{color:#fff9}
+.done{padding:14px;border-radius:14px;background:#0a3c1e80;border:1px solid #50dc8c73;color:#e9fff2;text-align:center}
+.done b{display:block;font-size:17px;margin-bottom:5px}
+.done p{margin:4px 0;font-size:12.5px;line-height:1.7}
+.done .code{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:2px;color:#9dffc4}
+.wa{display:block;margin-top:10px;padding:13px;border-radius:12px;text-align:center;font-size:15px;font-weight:900;
+  text-decoration:none;color:#fff;background:#1faa59}
+.where{margin-top:12px;padding:14px;border-radius:16px;background:#0e0507;border:1px solid #be192359}
+.where p{margin:0 0 10px;font-size:13.5px;line-height:1.85;color:#ffffffd9}
+.where a{display:inline-block;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:800;
+  text-decoration:none;color:#fff;background:#a30f18;border:1px solid #ff78644d;margin:0 0 6px 6px}
+.corr-foot{margin-top:4px;padding:6px 8px 0;border-top:1px solid #ffffff14;text-align:center}
+.cf-lead{margin:0 0 3px;font-size:11px;font-weight:800;color:#f0d6a8}
+.cf-addr{margin:0 0 10px;font-size:11.5px;line-height:1.7;color:#ffffffa6}
+.cf-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cf-actions a{flex:1 1 0;min-width:120px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:800;
+  text-decoration:none;text-align:center;color:#fff;background:#1c8f4a;border:1px solid #ffffff26}
+.cf-actions a+a{background:#8f1c22}
+.cf-note{margin:10px 0 0;font-size:10.5px;color:#ffffff59}
+.foot{margin:14px 0 0;font-size:11px;line-height:1.7;color:#ffffff73;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs></svg>
+
+<!-- ============ entrance ============ -->
+<section class="cover" id="cover">
+  <div class="wall"></div>
+  <div class="frame">
+    <div class="void"><div class="light"></div></div>
+    <div class="leaf">
+      <img class="door-logo" src="live/logo.jpg" alt="Doors Egypt" />
+      <div class="peep"><span class="eye" id="eye"><i class="ball"></i><i class="iris"></i></span></div>
+      <div class="handle"></div>
+      <p class="scrawl">تجرؤ تفتح الباب</p>
+    </div>
+  </div>
+  <button class="snd on-cover" id="snd2" type="button" aria-label="الصوت">الصوت شغال</button>
+  <p class="hint" id="hint">في حاجة ورا الباب سامعاك… المس الباب</p>
+  <p class="demo-tag">نموذج حجز تجريبي</p>
+</section>
+
+<!-- ============ app ============ -->
+<main class="app" id="app">
+ <div class="wrap">
+  <header class="top">
+    <div style="flex:1"><b>Doors Egypt</b><span>احجز غرفتك من موبايلك</span></div>
+    <button class="snd" id="snd" type="button" aria-label="الصوت">الصوت شغال</button>
+  </header>
+  <p class="notice">نموذج تجريبي: الأسعار والمواعيد هنا أمثلة للعرض، مش أسعار ولا مواعيد Doors Egypt الحقيقية.</p>
+
+  <div class="corridor" id="corridor">
+    <div class="corr-head"><b>اختار بابك</b></div>
+    <img class="poster" src="live/poster.jpg" alt="Doors Egypt — الأربع غرف" />
+    <div class="grid" id="grid"></div>
+    <div class="corr-foot">
+      <p class="cf-lead">٤ غرف · ٦٠ دقيقة · ٧ شارع النهضة، كفر عبده، رشدي</p>
+      <div class="cf-actions">
+        <a href="https://wa.me/201069000073" target="_blank" rel="noopener">كلّمهم على واتساب</a>
+        <a href="tel:+201069000073">اتصل بينا</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="room" id="room">
+    <button class="back" id="back">‹ ارجع للممر</button>
+    <div class="hero">
+      <div class="hero-art"><img class="hero-img" id="roomImg" alt="" /></div>
+      <div class="hero-body">
+        <span class="kind" id="roomKind"></span>
+        <h2 id="roomName"></h2>
+        <p class="tag" id="roomTag"></p>
+        <p class="price" id="roomPrice"></p>
+        <div class="facts" id="roomFacts"></div>
+      </div>
+    </div>
+
+    <div class="book">
+      <h3>احجز دلوقتي</h3>
+      <div class="step"><div class="step-label"><b>1</b> اليوم</div><div class="dates" id="dates"></div></div>
+      <div class="step"><div class="step-label"><b>2</b> الميعاد <small style="font-weight:500;color:#ffffff8c">لوحة المواعيد · بيانات تجريبية</small></div><div class="slots" id="slots"></div></div>
+      <div class="step"><div class="step-label"><b>3</b> عدد الأفراد</div>
+        <div class="players"><button class="pbtn" id="minus">−</button><span class="pcount" id="pcount">4</span><button class="pbtn" id="plus">+</button>
+          <span style="font-size:12px;color:#ffffff8c">من 2 لـ 6</span></div></div>
+      <div class="step"><div class="step-label"><b>4</b> بياناتك</div>
+        <input id="fname" placeholder="الاسم" autocomplete="name" value="زائر تجريبي" />
+        <input id="fphone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel" value="01000000000" />
+        <p style="margin:0;font-size:11px;color:#ffffff8c">بيانات مبدئية للتجربة، تقدر تغيرها.</p></div>
+      <div class="summary" id="summary"></div>
+      <button class="confirm" id="confirm">أكد الحجز</button>
+      <div id="done"></div>
+    </div>
+
+    <div class="where">
+      <p>٧ شارع النهضة، كفر عبده، رشدي، الإسكندرية<br/>تليفون: 01069000073</p>
+      <a href="tel:+201069000073">اتصل بينا</a>
+      <a href="https://wa.me/201069000073" target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <p class="foot">Doors Egypt · نموذج تجريبي من إعداد إنسلنت</p>
+  </section>
+ </div>
+</main>
+
+<script>
+/* ---------- characters ---------- */
+const ART = {
+  area51: `<svg viewBox="0 0 120 150" aria-hidden="true">
+    <defs><radialGradient id="a51g" cx="50%" cy="34%" r="60%"><stop offset="0" stop-color="#9dff7a" stop-opacity=".55"/><stop offset="1" stop-color="#9dff7a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="60" cy="52" rx="46" ry="34" fill="url(#a51g)"/>
+    <path d="M60 22c22 0 34 16 34 30 0 13-9 22-13 25 3 10 6 16 6 16H33s3-6 6-16c-4-3-13-12-13-25 0-14 12-30 34-30Z" fill="#17301f"/>
+    <ellipse cx="60" cy="52" rx="26" ry="27" fill="#28492f"/>
+    <ellipse cx="49" cy="46" rx="8.5" ry="12" fill="#070d09" transform="rotate(-14 49 46)"/>
+    <ellipse cx="71" cy="46" rx="8.5" ry="12" fill="#070d09" transform="rotate(14 71 46)"/>
+    <circle cx="51" cy="42" r="2.2" fill="#cfffdc" opacity=".8"/><circle cx="73" cy="42" r="2.2" fill="#cfffdc" opacity=".8"/>
+    <path d="M52 70c5 4 11 4 16 0" stroke="#0a120c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g stroke="#8bff6a" stroke-width="1.4" opacity=".45"><path d="M12 96h96M12 104h96M20 112h80"/></g>
+    <path d="M40 118c8 8 32 8 40 0v20H40Z" fill="#12251a" opacity=".9"/>
+  </svg>`,
+  zodiac: `<svg viewBox="0 0 120 150" aria-hidden="true">
+    <defs><radialGradient id="zg" cx="50%" cy="30%" r="62%"><stop offset="0" stop-color="#ffd36a" stop-opacity=".42"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="60" cy="50" rx="44" ry="32" fill="url(#zg)"/>
+    <path d="M60 16c20 0 30 15 30 30 0 12-6 20-6 30 0 12 6 18 6 26H30c0-8 6-14 6-26 0-10-6-18-6-30 0-15 10-30 30-30Z" fill="#241a0d"/>
+    <path d="M60 26c14 0 22 11 22 22 0 10-5 16-5 24 0 8 4 12 4 18H39c0-6 4-10 4-18 0-8-5-14-5-24 0-11 8-22 22-22Z" fill="#0d0906"/>
+    <g fill="#ffcf6b"><ellipse cx="51" cy="48" rx="4" ry="2.6"/><ellipse cx="69" cy="48" rx="4" ry="2.6"/></g>
+    <circle cx="60" cy="78" r="15" fill="none" stroke="#e8b64a" stroke-width="1.6" opacity=".85"/>
+    <circle cx="60" cy="78" r="21" fill="none" stroke="#e8b64a" stroke-width="1" opacity=".35" stroke-dasharray="3 4"/>
+    <path d="M60 63v30M45 78h30M49 67l22 22M71 67 49 89" stroke="#e8b64a" stroke-width="1" opacity=".5"/>
+    <path d="M60 104l6 10h-12Z" fill="#c8a13a" opacity=".9"/>
+  </svg>`,
+  it: `<svg viewBox="0 0 120 150" aria-hidden="true">
+    <defs><radialGradient id="itg" cx="50%" cy="30%" r="62%"><stop offset="0" stop-color="#ff6a6a" stop-opacity=".38"/><stop offset="1" stop-color="#ff6a6a" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="60" cy="52" rx="44" ry="32" fill="url(#itg)"/>
+    <path d="M60 22c17 0 26 11 26 24 0 5-1 8-1 13 0 6 4 9 4 15 0 9-8 14-8 21 0 5 3 9 3 14H36c0-5 3-9 3-14 0-7-8-12-8-21 0-6 4-9 4-15 0-5-1-8-1-13 0-13 9-24 26-24Z" fill="#f4f0e8"/>
+    <path d="M40 40c5-10 15-16 20-16s15 6 20 16c-6-4-13-6-20-6s-14 2-20 6Z" fill="#dcd4c6"/>
+    <path d="M46 20 60 2l14 18c-4 3-9 4-14 4s-10-1-14-4Z" fill="#c0151f"/>
+    <circle cx="60" cy="6" r="4" fill="#ffd166"/>
+    <g fill="#ff3b3b"><circle cx="48" cy="50" r="5.5"/><circle cx="72" cy="50" r="5.5"/></g>
+    <g fill="#0a0a0a"><circle cx="48" cy="50" r="2.2"/><circle cx="72" cy="50" r="2.2"/></g>
+    <path d="M45 66c6 10 24 10 30 0-2 13-28 13-30 0Z" fill="#b3121a"/>
+    <path d="M50 68h20" stroke="#0a0a0a" stroke-width="1.6"/>
+    <circle cx="60" cy="62" r="5" fill="#ff3b3b"/>
+    <path d="M34 88c6 7 15 10 26 10s20-3 26-10c-2 9-4 13-4 18H38c0-5-2-9-4-18Z" fill="#e6ddcc"/>
+    <path d="M60 104c10 6 20 6 28 0v16H32v-16c8 6 18 6 28 0Z" fill="#f4f0e8"/>
+    <path d="M97 34c7-7 16-2 16 5 0 7-9 11-16 18-7-7-16-11-16-18 0-7 9-12 16-5Z" fill="#ff3b3b" opacity=".92"/>
+    <path d="M97 57c0 8-2 14-2 20" stroke="#e6ddcc" stroke-width="1.2" fill="none" opacity=".7"/>
+  </svg>`,
+  mummy: `<svg viewBox="0 0 120 150" aria-hidden="true">
+    <defs><radialGradient id="mg" cx="50%" cy="30%" r="62%"><stop offset="0" stop-color="#ffb765" stop-opacity=".35"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="60" cy="48" rx="44" ry="32" fill="url(#mg)"/>
+    <path d="M60 16c16 0 26 12 26 26 0 14-6 20-6 30 0 10 6 16 6 26 0 12-10 20-26 20s-26-8-26-20c0-10 6-16 6-26 0-10-6-16-6-30 0-14 10-26 26-26Z" fill="#c9b58c"/>
+    <g stroke="#8f7b55" stroke-width="2" opacity=".85">
+      <path d="M34 34c18 6 34 6 52 0M32 46c20 7 36 7 56 0M32 58c20 7 36 7 56 0M34 72c18 6 34 6 52 0M36 86c16 6 32 6 48 0M36 100c16 6 32 6 48 0"/>
+      <path d="M60 20v112"/>
+    </g>
+    <g fill="#ff9a4a"><ellipse cx="50" cy="50" rx="4.4" ry="3"/><ellipse cx="70" cy="50" rx="4.4" ry="3"/></g>
+    <path d="M46 66c5 3 23 3 28 0" stroke="#7a6440" stroke-width="2" fill="none"/>
+    <path d="M40 116c8 6 32 6 40 0v20H40Z" fill="#a9946d"/>
+  </svg>`
+};
+
+const HAND = `<svg viewBox="0 0 140 170" aria-hidden="true">
+  <defs><radialGradient id="hg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe6c9"/><stop offset="1" stop-color="#b98a63"/></radialGradient>
+  <filter id="hglow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#hglow)">
+    <path d="M70 168c-16 0-27-9-30-22-2-8-2-16-1-24 1-6 3-12 6-17 2-3 6-2 6 2l1 16 3-42c0-6 9-6 10 0l2 30 3-46c0-6 9-6 10 0l2 44 4-38c1-6 10-5 10 1l1 38 4-26c1-5 9-4 9 2l-2 40c-1 18-8 42-38 42Z" fill="url(#hg)" stroke="#7a5233" stroke-width="1.5" opacity=".97"/>
+    <path d="M44 108c-6-2-12 1-13 7-1 6 3 11 9 12" fill="none" stroke="#7a5233" stroke-width="2" opacity=".8"/>
+  </g></svg>`;
+
+/* ---------- data ---------- */
+const ROOMS = [
+  { id:'area51', name:'AREA 51', art:'area51', kind:'غرفة رعب وخيال علمي', price:200,
+    tag:'دخلت مكان المفروض مكنش حد يعرف عنه حاجة. كل حاجة حواليك بتسمعك، واللي جوه مش عايز حد يطلع.',
+    facts:['60 دقيقة','من 2 لـ 6 أفراد','صعوبة ●●●●●'] },
+  { id:'zodiac', name:'ZODIAC', art:'zodiac', kind:'لغز جريمة', price:175,
+    tag:'جريمة مقفولة ومحلولة على الورق بس. الشفرات سايبة لك علامات، والقاتل مستني تشوف.',
+    facts:['60 دقيقة','من 2 لـ 6 أفراد','صعوبة ●●●●○'] },
+  { id:'it', name:'IT', art:'it', kind:'غرفة رعب', price:200,
+    tag:'حاجة بتضحك في الضلمة. كل ما تجري منها تلاقيها أقرب، وكل ما تفتح باب تلاقي باب.',
+    facts:['60 دقيقة','من 2 لـ 6 أفراد','صعوبة ●●●●○'] },
+  { id:'mummy', name:'THE MUMMY', art:'mummy', kind:'غرفة رعب وألغاز', price:175,
+    tag:'المقبرة اتفتحت ومفيش حد قرا التحذير. فك الشفرة واطلع قبل ما اللعنة تلحقك.',
+    facts:['60 دقيقة','من 2 لـ 6 أفراد','صعوبة ●●●○○'] },
+];
+const HOURS = [13,14,15,16,17,18,19,20,21,22,23];
+const DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+/* ---------- build corridor ---------- */
+const FOCUS = { area51:[56,52], zodiac:[58,50], it:[50,34], mummy:[62,52] };
+/* door hinge position inside the rendered card, in percent (left edge of the leaf) */
+const HINGE = { area51:21.43, zodiac:24.86, it:23.43, mummy:17.70 };
+const grid = document.getElementById('grid');
+grid.innerHTML = ROOMS.map(r=>`
+  <div class="cell">
+  <button class="door" data-id="${r.id}" aria-label="اطرق باب ${r.name}" style="--ox:${FOCUS[r.id][0]}%;--oy:${FOCUS[r.id][1]}%;--hx:${HINGE[r.id]}%">
+    <img class="art" src="live/base-${r.id}.jpg" alt="${r.name}" />
+    <span class="leaf3d" aria-hidden="true" style="background-image:url(live/leaf-${r.id}.png)"></span>
+    <span class="price-tag">${r.price} ج.م</span>
+    <span class="sill">${r.name}</span>
+  </button>
+  </div>`).join('');
+
+
+/* ---------- sound: synthesised, no third-party files ---------- */
+const SND = {
+  ac:null, master:null, amb:null, muted:false,
+  init(){
+    if(this.ac) return this.ac;
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    this.ac = new C();
+    this.master = this.ac.createGain();
+    this.master.gain.value = this.muted ? 0 : 0.85;
+    this.master.connect(this.ac.destination);
+    return this.ac;
+  },
+  resume(){ if(!this.ac) this.init(); if(this.ac && this.ac.state !== 'running') this.ac.resume(); },
+  setMuted(m){ this.muted = m; if(this.master) this.master.gain.value = m ? 0 : 0.85; },
+  bufs:{}, ambNode:null, ambGain:null,
+  loadAudio(){
+    const ac = this.init(); if(!ac) return;
+    const grab = (key, src) => fetch(src).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))
+      .then(buf => { this.bufs[key] = buf; }).catch(()=>{});
+    if(!this.bufs.door) grab('door', 'live/audio/door-open.mp3');
+    if(!this.bufs.mus) grab('mus', 'live/audio/music.mp3');
+  },
+  playBuf(key, gain, rate){
+    const ac = this.init(); if(!ac || !this.bufs[key]) return false;
+    const s = ac.createBufferSource(); s.buffer = this.bufs[key];
+    if(rate) s.playbackRate.value = rate;
+    const g = ac.createGain(); g.gain.value = gain;
+    s.connect(g).connect(this.master); s.start();
+    return true;
+  },
+  doorOpen(gain, rate){
+    if(!this.playBuf('door', gain || 0.95, rate || 1)){ this.knock(); this.creak(1.15); }
+  },
+  ambReal(){
+    const ac = this.init(); if(!ac || !this.bufs.mus || this.ambNode) return false;
+    const s = ac.createBufferSource(); s.buffer = this.bufs.mus; s.loop = true;
+    const g = ac.createGain(); g.gain.value = 0.0001;
+    s.connect(g).connect(this.master); s.start();
+    g.gain.linearRampToValueAtTime(0.66, ac.currentTime + 4.0);
+    this.ambNode = s; this.ambGain = g;
+    return true;
+  },
+  knock(){
+    const ac = this.init(); if(!ac) return; const t = ac.currentTime;
+    [0, 0.19].forEach((off, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(150, t + off);
+      o.frequency.exponentialRampToValueAtTime(52, t + off + 0.2);
+      g.gain.setValueAtTime(0.0001, t + off);
+      g.gain.exponentialRampToValueAtTime(i ? 0.45 : 0.7, t + off + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.32);
+      o.connect(g).connect(this.master); o.start(t + off); o.stop(t + off + 0.36);
+    });
+    const len = Math.floor(ac.sampleRate * 0.09);
+    const buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const nb = ac.createBufferSource(); nb.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 1.1;
+    const ng = ac.createGain(); ng.gain.value = 0.4;
+    nb.connect(bp).connect(ng).connect(this.master); nb.start(t);
+  },
+  creak(dur){
+    dur = dur || 1.2;
+    const ac = this.init(); if(!ac) return; const t = ac.currentTime;
+    const o = ac.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(115, t);
+    o.frequency.linearRampToValueAtTime(330, t + dur * 0.55);
+    o.frequency.linearRampToValueAtTime(140, t + dur);
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 880; bp.Q.value = 7;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.17, t + 0.14);
+    g.gain.linearRampToValueAtTime(0.05, t + dur * 0.72);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(bp).connect(g).connect(this.master); o.start(t); o.stop(t + dur + 0.05);
+  },
+  ambient(){
+    if(this.amb) return;
+    const ac = this.init(); if(!ac) return;
+    const out = ac.createGain(); out.gain.value = 0.0001; out.connect(this.master);
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 430;
+    const trem = ac.createGain(); trem.gain.value = 0.6;
+    const lfo = ac.createOscillator(); lfo.frequency.value = 0.07;
+    const lg = ac.createGain(); lg.gain.value = 0.28;
+    lfo.connect(lg).connect(trem.gain);
+    const o1 = ac.createOscillator(); o1.type = 'sine'; o1.frequency.value = 52;
+    const o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.value = 78.5; o2.detune.value = 7;
+    o1.connect(lp); o2.connect(lp); lp.connect(trem); trem.connect(out);
+    const len = Math.floor(ac.sampleRate * 3);
+    const buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.3;
+    const nb = ac.createBufferSource(); nb.buffer = buf; nb.loop = true;
+    const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 320; nf.Q.value = 0.7;
+    const ng = ac.createGain(); ng.gain.value = 0.05;
+    nb.connect(nf).connect(ng).connect(out);
+    o1.start(); o2.start(); lfo.start(); nb.start();
+    out.gain.linearRampToValueAtTime(0.24, ac.currentTime + 2.8);
+    this.amb = out;
+  }
+};
+function paintSnd(){
+  document.querySelectorAll('.snd').forEach(b=>{
+    b.textContent = SND.muted ? 'الصوت مقفول' : 'الصوت شغال';
+    b.classList.toggle('off', SND.muted);
+  });
+}
+document.querySelectorAll('.snd').forEach(b=>{
+  b.addEventListener('click', ev=>{
+    ev.stopPropagation();
+    SND.init(); SND.resume();
+    SND.setMuted(!SND.muted);
+    if(!SND.muted){ if(!SND.ambReal()) SND.ambient(); SND.knock(); }
+    paintSnd();
+  });
+});
+
+/* ---------- entrance -> corridor (one continuous move) ---------- */
+SND.loadAudio();
+const cover = document.getElementById('cover');
+const eye = document.getElementById('eye');
+const eyeball = eye ? eye.querySelector('.ball') : null;
+setTimeout(()=>{ if(eye) eye.classList.add('seen'); }, 320);
+setTimeout(()=>{ document.getElementById('hint')?.classList.add('on'); }, 950);
+
+/* ---------- the eye follows the phone ---------- */
+let exT = 0, eyT = 0, exC = 0, eyC = 0, eyeRaf = false, orientLive = false;
+function eyeStep(){
+  exC += (exT - exC) * 0.14; eyC += (eyT - eyC) * 0.14;
+  if(eyeball) eyeball.style.transform = 'translate3d(' + exC.toFixed(2) + 'px,' + eyC.toFixed(2) + 'px,0)';
+  if(Math.abs(exT - exC) > 0.05 || Math.abs(eyT - eyC) > 0.05){ requestAnimationFrame(eyeStep); }
+  else { eyeRaf = false; }
+}
+function eyeTo(x, y){
+  exT = Math.max(-7, Math.min(7, x));
+  eyT = Math.max(-6, Math.min(6, y));
+  if(!eyeRaf){ eyeRaf = true; requestAnimationFrame(eyeStep); }
+}
+function onOrient(ev){
+  if(ev.gamma == null && ev.beta == null) return;
+  orientLive = true;
+  eyeTo((ev.gamma || 0) / 2.4, ((ev.beta || 45) - 45) / 6);
+}
+function startOrient(){ window.addEventListener('deviceorientation', onOrient, true); }
+function askOrient(){
+  if(window.__eyeAsked) return; window.__eyeAsked = true;
+  if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+    DeviceOrientationEvent.requestPermission().then(r=>{ if(r === 'granted') startOrient(); }).catch(()=>{});
+  } else if(typeof DeviceOrientationEvent !== 'undefined'){
+    startOrient();
+  }
+}
+document.addEventListener('touchstart', askOrient, {once:true, passive:true});
+document.addEventListener('pointerdown', askOrient, {once:true, passive:true});
+window.addEventListener('pointermove', (e)=>{
+  if(orientLive) return;
+  eyeTo((e.clientX / innerWidth - 0.5) * 14, (e.clientY / innerHeight - 0.5) * 10);
+}, {passive:true});
+
+let entered=false;
+function enter(){
+  if(entered) return; entered=true;
+  if(eye) eye.classList.add('seen');
+  SND.resume();
+  SND.doorOpen(0.95, 1);
+  setTimeout(()=>{ if(!SND.ambReal()) SND.ambient(); }, 700);
+  cover.classList.add('go');
+  setTimeout(()=>{ document.getElementById('app').classList.add('on','arrive'); }, 560);
+  setTimeout(()=>{ cover.classList.add('gone'); }, 880);
+  setTimeout(()=>{ cover.style.display='none'; }, 1700);
+  window.scrollTo(0,0);
+}
+cover.addEventListener('click', enter);
+
+/* ---------- door -> room theatre ---------- */
+let busy=false;
+grid.addEventListener('click',(e)=>{
+  const door = e.target.closest('.door');
+  if(!door || busy) return;
+  busy = true;
+  const id = door.dataset.id;
+  door.classList.add('open','advance');
+  SND.resume(); SND.doorOpen(0.55, 0.93);
+  if (navigator.vibrate) navigator.vibrate([18,40,12]);
+  setTimeout(()=>{
+    openRoom(id);
+    door.classList.remove('open','advance');
+    busy = false;
+  }, 1800);
+});
+
+/* ---------- room screen ---------- */
+const roomEl = document.getElementById('room');
+const corridorEl = document.getElementById('corridor');
+let current = ROOMS[0];
+
+function openRoom(id){
+  current = ROOMS.find(r=>r.id===id) || ROOMS[0];
+  document.getElementById('roomImg').src = 'live/hero-'+current.id+'.jpg';
+  document.getElementById('roomKind').textContent = current.kind;
+  document.getElementById('roomName').textContent = current.name;
+  document.getElementById('roomTag').textContent = current.tag;
+  document.getElementById('roomPrice').innerHTML = `${current.price} ج.م للفرد <small>(سعر تجريبي)</small>`;
+  document.getElementById('roomFacts').innerHTML = current.facts.map(f=>`<span>${f}</span>`).join('');
+  document.getElementById('done').innerHTML = '';
+  document.querySelector('.book').classList.remove('sent');
+  buildDates(); buildSlots(); paintSummary();
+  corridorEl.style.display='none';
+  roomEl.classList.add('on');
+  window.scrollTo(0,0);
+}
+document.getElementById('back').addEventListener('click',()=>{
+  roomEl.classList.remove('on');
+  corridorEl.style.display='';
+  window.scrollTo(0,0);
+});
+
+/* ---------- booking ---------- */
+let state = { date:0, slot:null, players:4 };
+function dayList(){
+  const out=[]; const base=new Date();
+  for(let i=0;i<7;i++){ const d=new Date(base.getTime()+i*864e5); out.push(d); }
+  return out;
+}
+function buildDates(){
+  const ds = dayList();
+  document.getElementById('dates').innerHTML = ds.map((d,i)=>
+    `<button class="date ${i===state.date?'on':''}" data-i="${i}">${i===0?'النهاردة':DAYS_AR[d.getDay()]}<b>${d.getDate()}</b></button>`).join('');
+}
+function buildSlots(){
+  const ds = dayList();
+  const d = ds[state.date];
+  document.getElementById('slots').innerHTML = HOURS.map(h=>{
+    // deterministic "already booked" slots so the board looks alive in the demo
+    const taken = ((d.getDate()*7 + h*3 + current.id.length) % 5 === 0);
+    const label = h===12? '12:00 م' : `${h>12?h-12:h}:00 ${h<12?'ص':'م'}`;
+    return `<button class="slot ${taken?'taken':''} ${state.slot===h?'on':''}" data-h="${h}" ${taken?'disabled style="opacity:.32;text-decoration:line-through;cursor:not-allowed"':''}>${label}</button>`;
+  }).join('');
+}
+function paintSummary(){
+  const ds = dayList(); const d = ds[state.date];
+  const slot = state.slot==null ? 'لسه' : `${state.slot>12?state.slot-12:state.slot}:00 ${state.slot<12?'ص':'م'}`;
+  document.getElementById('pcount').textContent = state.players;
+  document.getElementById('summary').innerHTML = `
+    <div><span>الغرفة</span><b>${current.name}</b></div>
+    <div><span>اليوم</span><b>${DAYS_AR[d.getDay()]} ${d.getDate()} ${d.toLocaleDateString('ar-EG',{month:'long'})}</b></div>
+    <div><span>الميعاد</span><b>${slot}</b></div>
+    <div><span>الأفراد</span><b>${state.players}</b></div>
+    <div><span>السعر للفرد</span><b>${current.price} ج.م</b></div>`;
+}
+document.getElementById('dates').addEventListener('click',e=>{
+  const b=e.target.closest('.date'); if(!b)return; state.date=Number(b.dataset.i); state.slot=null; buildDates(); buildSlots(); paintSummary();
+});
+document.getElementById('slots').addEventListener('click',e=>{
+  const b=e.target.closest('.slot'); if(!b||b.disabled)return; state.slot=Number(b.dataset.h); buildSlots(); paintSummary();
+});
+document.getElementById('plus').addEventListener('click',()=>{ state.players=Math.min(6,state.players+1); paintSummary(); });
+document.getElementById('minus').addEventListener('click',()=>{ state.players=Math.max(2,state.players-1); paintSummary(); });
+
+document.getElementById('confirm').addEventListener('click',()=>{
+  let name = document.getElementById('fname').value.trim();
+  let phone = document.getElementById('fphone').value.replace(/[\s-]/g,'');
+  if(!name) name = 'زائر تجريبي';
+  if(!/^[0-9]{8,15}$/.test(phone)) phone = '01000000000';
+  const out = document.getElementById('done');
+  if(state.slot==null){ out.innerHTML = `<p style="margin-top:8px;color:#ffb3a6;font-size:12.5px;text-align:center">اختار الميعاد الأول</p>`; return; }
+
+  const code = 'DRS-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const ds = dayList(); const d = ds[state.date];
+  const slot = `${state.slot>12?state.slot-12:state.slot}:00 ${state.slot<12?'ص':'م'}`;
+  const msg = `حجز تجريبي من الموقع%0Aالغرفة: ${current.name}%0Aاليوم: ${DAYS_AR[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}%0Aالميعاد: ${slot}%0Aالأفراد: ${state.players}%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aرقم الحجز: ${code}`;
+  out.innerHTML = `<div class="done">
+      <b>الحجز جاهز</b>
+      <p class="code">${code}</p>
+      <p>${current.name} · ${DAYS_AR[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} · ${slot} · ${state.players} أفراد</p>
+      <p style="opacity:.9"><b style="font-size:12.5px">حجز تجريبي مش حجز حقيقي.</b><br/>مفيش أي ميعاد محجوز فعليًا عند Doors Egypt. الحجز الحقيقي بيتأكد لما تبعته لهم على واتساب.</p>
+      <a class="wa" href="https://wa.me/201069000073?text=${msg}" target="_blank" rel="noopener">ابعت الحجز على واتساب</a>
+    </div>`;
+  document.querySelector('.book').classList.add('sent');
+});
+</script>
+</body>
+</html>

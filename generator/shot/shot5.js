@@ -1,0 +1,33 @@
+const puppeteer = require('puppeteer-core');
+const base = process.argv[2];
+const prefix = process.argv[3];
+const outDir = process.argv[4] || '/downloads';
+(async () => {
+  const browser = await puppeteer.launch({executablePath:'/usr/bin/google-chrome',
+    args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
+  const page = await browser.newPage();
+  await page.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  await page.goto(base, {waitUntil:'load'});
+  await new Promise(r=>setTimeout(r,1600));
+  const shot = async n => { await page.screenshot({path:`${outDir}/${prefix}-${n}.png`}); console.log('shot', n); };
+  await shot('1-entrance');
+  await page.click('#cover');
+  await new Promise(r=>setTimeout(r,1700));
+  await shot('2-corridor');
+  const doors = await page.$$('.door');
+  await doors[0].click();
+  await new Promise(r=>setTimeout(r,700));
+  await shot('3-door-midswing');
+  await new Promise(r=>setTimeout(r,1500));
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await shot('4-room-page');
+  await page.click('.dates .date:nth-child(3)');
+  await new Promise(r=>setTimeout(r,200));
+  const slots = await page.$$('.slots .slot:not([disabled])');
+  if (slots.length) await slots[Math.min(2,slots.length-1)].click();
+  await new Promise(r=>setTimeout(r,300));
+  await page.evaluate(()=>{document.querySelector('.book').scrollIntoView({block:'start'});});
+  await new Promise(r=>setTimeout(r,400));
+  await shot('5-booking');
+  await browser.close();
+})();
